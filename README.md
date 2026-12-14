@@ -37,7 +37,7 @@ let status = conn.send(b"ping", &mut reply)?;
 ## Target and toolchain
 
 * **QNX version:** QNX OS 8.0 (SDP 8.0)
-* **Rust targets:** `x86_64-pc-nto-qnx800` (QEMU) and `aarch64-unknown-nto-qnx800` (Tier 3: nightly + `-Zbuild-std`)
+* **Rust targets:** `x86_64-pc-nto-qnx800` (QEMU) and `aarch64-unknown-nto-qnx800` (Tier 3: pinned Rust 1.97.0 with `RUSTC_BOOTSTRAP=1` + `-Zbuild-std`)
 * **Linker:** `qcc` from SDP 8.0 on a Linux host (Ubuntu 22.04/24.04; a GitHub Codespace works)
 * **Host tests:** stable Rust, any OS
 

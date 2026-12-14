@@ -12,7 +12,8 @@ if ! command -v rustup >/dev/null 2>&1; then
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
   . "$HOME/.cargo/env"
 fi
-rustup toolchain install nightly --profile minimal -c rust-src
-cargo +nightly check -Zbuild-std=std,panic_abort --target x86_64-pc-nto-qnx800 --lib
-cargo +nightly check -Zbuild-std=std,panic_abort --target aarch64-unknown-nto-qnx800 --lib
+rustup toolchain install 1.97.0 --profile minimal -c rust-src
+export RUSTC_BOOTSTRAP=1   # allow -Zbuild-std on the pinned stable (nightly 1.102 dropped the qnx800 targets from its list)
+cargo +1.97.0 check -Zbuild-std=std,panic_abort --target x86_64-pc-nto-qnx800 --lib
+cargo +1.97.0 check -Zbuild-std=std,panic_abort --target aarch64-unknown-nto-qnx800 --lib
 echo "OK: src/qnx.rs type-checks for QNX 8.0 (x86_64 and aarch64)."
