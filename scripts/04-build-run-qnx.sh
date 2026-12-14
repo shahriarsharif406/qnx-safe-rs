@@ -16,7 +16,9 @@ BIN=target/x86_64-pc-nto-qnx800/release/examples/echo
 file "$BIN"
 
 mkdir -p qnx-image && cd qnx-image
-[ -f local/snippets/system_ident.sh ] || mkqnximage --type=qemu --arch=x86_64 --build
-mkdir -p local/overlay/bin && cp "../$BIN" local/overlay/bin/echo_demo
-mkqnximage --build
-echo "Run the VM:  mkqnximage --run    then, inside QNX:  /bin/echo_demo"
+mkdir -p local/overlay/bin local/snippets
+cp "../$BIN" local/overlay/bin/echo_demo
+# Put the binary into the boot image (IFS) as /bin/echo_demo.
+printf '[perms=0755] /bin/echo_demo = %s\n' "$PWD/local/overlay/bin/echo_demo" > local/snippets/ifs_files.custom
+mkqnximage --type=qemu --arch=x86_64 --build
+echo "Done. Boot it with: bash scripts/05-run-qemu.sh   then inside QNX: /bin/echo_demo"

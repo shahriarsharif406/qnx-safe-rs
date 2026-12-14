@@ -31,8 +31,8 @@ let status = conn.send(b"ping", &mut reply)?;
 | Part | State |
 |---|---|
 | Safe API + mock backend | Done. 7 tests pass on Linux (`cargo test`) |
-| `src/qnx.rs` (real kernel calls) | Written from the SDP 8.0 headers; **not yet compiled or run on QNX** |
-| Run on QNX 8.0 in QEMU | **Pending**, see "Verify on QNX" |
+| `src/qnx.rs` (real kernel calls) | Cross-compiled with QNX SDP 8.0 `qcc`; **runs on QNX 8.0** |
+| Run on QNX 8.0 in QEMU | **Verified**: `echo` demo (channel, MsgSend/Receive/Reply, pulse) on QNX 8.0.0 x86_64 under QEMU/KVM. Run `bash scripts/04-build-run-qnx.sh`, then `bash scripts/05-run-qemu.sh`, then `/bin/echo_demo` |
 
 ## Target and toolchain
 
