@@ -55,7 +55,7 @@ bash scripts/01-install-sdp.sh     # QNX Software Center + SDP 8.0 (free non-com
 bash scripts/02-smoke-test.sh      # qcc hello world for QNX 8.0 x86_64
 bash scripts/03-check-rust-qnx.sh  # type-check src/qnx.rs for both QNX targets (no SDP needed)
 bash scripts/04-build-run-qnx.sh   # cross-build the echo demo into a QEMU image
-mkqnximage --run                   # inside QNX: /bin/echo_demo
+bash scripts/05-run-qemu.sh        # boots QNX 8.0 in QEMU; inside QNX run: /bin/echo_demo
 ```
 
 ## Layout
