@@ -1,0 +1,5 @@
+/target
+qnx-image/
+*.run
+*.log
+.qnx/
