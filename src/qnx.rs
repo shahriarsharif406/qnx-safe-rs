@@ -136,11 +136,14 @@ impl Backend for QnxBackend {
                 Ok(Received::Pulse { code, value })
             }
             rcvid => {
-                // `msglen` is the 8th 32-bit field of `struct _msg_info`
-                // (nd, srcnd, pid, tid, chid, scoid, coid, msglen). VERIFY
-                // against <sys/neutrino.h> on the target.
+                // `struct _msg_info64` (<sys/neutrino.h>, verified on QNX 8.0):
+                // nd(0) srcnd(4) pid(8) tid(12) chid(16) scoid(20) coid(24)
+                // priority:i16(28) flags:i16(30) msglen:i64(32) ...
                 let bytes: &[u8; 64] = unsafe { &*(info.as_ptr().cast::<[u8; 64]>()) };
-                let msglen = i32::from_ne_bytes([bytes[28], bytes[29], bytes[30], bytes[31]]);
+                let msglen = i64::from_ne_bytes([
+                    bytes[32], bytes[33], bytes[34], bytes[35], bytes[36], bytes[37], bytes[38],
+                    bytes[39],
+                ]);
                 let len = usize::try_from(msglen).unwrap_or(0).min(buf.len());
                 Ok(Received::Message { rcvid, len })
             }
