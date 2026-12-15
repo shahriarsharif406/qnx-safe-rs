@@ -67,8 +67,17 @@ fn my_first_test() {
 
 ## Step 6. Run it on real QNX 8.0
 
-Follow "Verify on QNX" in the README. The same `echo` example runs unchanged:
-`DefaultBackend` is the mock on your laptop and the real kernel on QNX.
+Follow "Verify on QNX" in the README (`scripts/04-build-run-qnx.sh`, then
+`scripts/05-run-qemu.sh`, then `/bin/echo_demo` inside QNX). The same `echo`
+example runs unchanged: `DefaultBackend` is the mock on your laptop and the
+real kernel on QNX. On QNX 8.0.0 (x86_64, QEMU) it prints:
+
+```
+client: "hello qnx" -> "HELLO QNX"
+client: "safe rust" -> "SAFE RUST"
+client: "message passing" -> "MESSAGE PASSING"
+server: stop pulse received
+```
 
 ## What you learned
 
